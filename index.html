@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jonathan's Project Downloader</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen font-sans">
+
+  <header class="py-10 text-center border-b border-gray-800">
+    <h1 class="text-4xl font-extrabold text-blue-500 tracking-tight">Jonathan's Starters</h1>
+    <p class="mt-2 text-gray-400">Click any project to instantly download its original template source code.</p>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-12">
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    </div>
+  </main>
+
+  <script>
+    // Your exact project list mapping straight to your GitHub account repositories
+    const projects = [
+      { name: 'GS KIYANZI TEST', repo: 'window-class/KIYANZI', desc: 'Test configuration platform.' },
+      { name: 'Berwa Shop', repo: 'window-class/BERWA_SHOP', desc: 'Shop Management System.' },
+      { name: 'XYZ Parking', repo: 'window-class/XYX', desc: 'Parking Management System.' },
+      { name: 'Authentication Only', repo: 'window-class/auth_1', desc: 'Basic user authentication starter.' },
+      { name: 'Cargo Limited', repo: 'window-class/Cargo', desc: 'Import and Export System.' },
+      { name: 'Saint Anne School', repo: 'window-class/SAINT_ANNE', desc: 'School portal system.' },
+      { name: 'KAINE Football Club', repo: 'window-class/KAINE_FC', desc: 'Football club management.' },
+      { name: 'Authentication Email/Password', repo: 'window-class/AUTH', desc: 'Secure login boilerplate.' },
+      { name: 'Rwanda Driving Licence 1', repo: 'window-class/RDL', desc: 'Licensing framework v1.' },
+      { name: 'Cafe Camellia', repo: 'window-class/Camellia', desc: 'Coffee shop POS/Website template.' },
+      { name: 'Kigali Parent School', repo: 'window-class/KIGALI_PARENT_SCHOOL', desc: 'Academic records system.' },
+      { name: 'XB TSS', repo: 'window-class/XB_TSS', desc: 'Technical school platform.' },
+      { name: 'Rwanda Driving Licence 2', repo: 'window-class/RDL_2', desc: 'Licensing framework v2.' },
+      { name: 'Hospital Management System', repo: 'window-class/HOSPITAL', desc: 'Clinical records & patient system.' },
+      { name: 'PDFs Collection', repo: 'window-class/PDFs', desc: 'Document and resource storage.' },
+      { name: 'X Wisdom TSS', repo: 'window-class/X-Wisdom', desc: 'TSS Academic template.' }
+    ];
+
+    const grid = document.getElementById('projects-grid');
+
+    // Generate UI Cards dynamically
+    projects.forEach(project => {
+      const card = document.createElement('div');
+      card.className = "bg-gray-800 border border-gray-700 rounded-xl p-6 flex flex-col justify-between shadow-lg hover:border-blue-500 transition duration-200";
+      
+      // Using GitHub's universal zipball endpoint. 
+      // This bypasses hardcoded branch names and serves the original source zip dynamically.
+      const downloadUrl = `https://github.com/${project.repo}/zipball/master/`;
+
+      card.innerHTML = `
+        <div>
+          <h3 class="text-xl font-bold text-white mb-2">${project.name}</h3>
+          <p class="text-gray-400 text-sm mb-6">${project.desc}</p>
+        </div>
+        <a href="${downloadUrl}" 
+           class="w-full text-center bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-lg transition duration-150">
+          Download source (.zip)
+        </a>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
